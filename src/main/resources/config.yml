@@ -1,0 +1,85 @@
+# OrbisClimate Simplified Configuration
+# Focused on weather progression with the planned sequence system
+
+# ======= WEATHER SYSTEM =======
+weather:
+  # Check weather every 2 minutes
+  update_interval_ticks: 2400   # 2400 ticks = 2 minutes
+
+# ======= WEATHER PROGRESSION (MAIN FEATURE) =======
+weather_progression:
+  # Enable enhanced weather progression effects
+  enabled: true
+
+  # Pre-storm warning effects
+  pre_storm_effects:
+    enabled: true
+    duration_minutes: 5          # How long before storm to show warnings
+
+    # Lightning warnings before thunderstorms
+    lightning_warnings:
+      enabled: true
+      interval_seconds: 45       # Time between warning flashes
+      max_warnings: 6            # Maximum number of warnings
+
+  # Forecast integration settings
+  forecast_integration:
+    # How far ahead to look for weather transitions (in hours)
+    forecast_lookahead: 2
+
+    # React to forecast transitions
+    use_forecast_transitions: true
+
+# ======= WIND SYSTEM =======
+wind:
+  enabled: true
+  interior_height_distance: 50
+  min_height: 55
+  max_particles: 50              # Reduced from 100
+  particle_range: 8.0
+
+  # Wind chances by weather type
+  chances:
+    clear_weather: 8.0
+    rain: 20.0
+    snow: 12.0
+    thunderstorm: 75.0
+
+  duration:
+    min_seconds: 25
+    max_seconds: 90
+
+# ======= PLAYER PREFERENCES =======
+player_settings:
+  allow_particle_toggle: true
+  default_particles_enabled: true
+
+# ======= WEATHER CONTROL =======
+weather_control:
+  # Snow/ice prevention during weather
+  prevent_snow_placement: true
+  prevent_ice_formation: false
+
+  # Advanced prevention options
+  prevent_all_snow: true        # Prevent ALL snow formation
+  prevent_all_ice: false        # Prevent ALL ice formation
+
+  # Weather system control
+  disable_vanilla_weather: true
+  restore_vanilla_on_shutdown: true
+
+# ======= NOTIFICATIONS =======
+notifications:
+  weather_transition_notifications: true
+
+  # Weather progression notifications
+  weather_progression:
+    transition_notifications: true
+
+# ======= DEBUG AND LOGGING =======
+debug:
+  log_weather_transitions: false
+  log_weather_applications: false
+  log_sequence_generation: false       # Log when new sequences are generated
+  log_sequence_details: false          # Log detailed sequence information
+  log_wind_events: false               # Log when wind starts/stops from weather

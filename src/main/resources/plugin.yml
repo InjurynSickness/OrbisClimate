@@ -1,0 +1,81 @@
+name: OrbisClimate
+version: '1.0-SNAPSHOT'
+main: com.orbismc.orbisClimate.OrbisClimate
+api-version: '1.21'
+authors: [ InjurynSickness ]
+description: A simplified weather progression system with performance optimization
+softdepend: [RealisticSeasons]
+
+commands:
+  climate:
+    description: Main OrbisClimate command for weather control
+    usage: |
+      /climate - Show all available commands
+      /climate info - Show weather information
+      /climate forecast - Show weather forecast
+      /climate toggle [on|off] - Toggle weather particles
+      /climate status - Show integration status
+      /climate reload - Reload configuration (Admin)
+      /climate weather <set|clear|info> - Weather control (Admin)
+      /climate performance <report|mode|optimize|clear> - Performance monitoring (Admin)
+      /climate debug - Show debug information (Admin)
+    permission: orbisclimate.use
+
+permissions:
+  orbisclimate.*:
+    description: Grants all OrbisClimate permissions
+    default: false
+    children:
+      - orbisclimate.use
+      - orbisclimate.admin
+
+  orbisclimate.use:
+    description: Allows basic OrbisClimate commands
+    default: true
+    children:
+      - orbisclimate.info
+      - orbisclimate.forecast
+      - orbisclimate.toggle
+      - orbisclimate.notifications
+
+  orbisclimate.info:
+    description: Allows viewing weather information
+    default: true
+
+  orbisclimate.forecast:
+    description: Allows viewing weather forecasts
+    default: true
+
+  orbisclimate.toggle:
+    description: Allows toggling personal weather effects
+    default: true
+
+  orbisclimate.admin:
+    description: Allows administrative OrbisClimate commands
+    default: op
+    children:
+      - orbisclimate.use
+      - orbisclimate.reload
+      - orbisclimate.weather
+      - orbisclimate.performance
+      - orbisclimate.debug
+
+  orbisclimate.reload:
+    description: Allows reloading OrbisClimate configuration
+    default: op
+
+  orbisclimate.weather:
+    description: Allows weather control commands
+    default: op
+
+  orbisclimate.performance:
+    description: Allows performance monitoring commands
+    default: op
+
+  orbisclimate.debug:
+    description: Allows debug information commands
+    default: op
+
+  orbisclimate.notifications:
+    description: Allows players to see weather event notifications
+    default: true
